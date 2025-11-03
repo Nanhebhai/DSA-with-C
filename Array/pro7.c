@@ -2,25 +2,39 @@
 #include <stdio.h>
 int main()
 {
-    int a[] = {1,2,3,4,5};
+    int a[] = {1, 2, 3, 4, 5};
     int pos;
-    for(int i=0;i<5;i++)
+    int n = sizeof(a) / sizeof(a[0]);
+    for (int i = 0; i < n; i++)
     {
-        printf("%d\n ",a[i]);
+        printf("%d\n ", a[i]);
     }
-    printf("Enter the position where you want to insert new element:");
+    printf("Enter the position to insert new element on that position:");
     scanf("%d", &pos);
-    int newelement;
-    printf("Enter the new element:");
-    scanf("%d", &newelement);
-    for(int i=4;i>=pos;i--)
+    if (pos < 0 || pos > n)
     {
-        a[i+1]=a[i];
+        printf("Invalid position!\n");
     }
-    a[pos]=newelement;
-     for(int i=0;i<5;i++)
+    else
     {
-        printf("%d\n ",a[i]);
+        int newelement;
+        printf("Enter the new element:");
+        scanf("%d", &newelement);
+        // n++;
+        // shift elements to the right
+        // for (int i = 4; i >= pos; i--)
+        // {
+        //     a[i + 1] = a[i];
+        // }
+        for (int i = n; i >= pos; i--)
+        {
+            a[i] = a[i-1];
+        }
+        a[pos] = newelement;
+        for (int i = 0; i < 6; i++)
+        {
+            printf("%d\n ", a[i]);
+        }
     }
-    return 0;   
+    return 0;
 }
