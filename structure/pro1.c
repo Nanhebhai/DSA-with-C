@@ -12,9 +12,9 @@ int main()
     for(i=0;i<5;i++)
     {
         printf("Name= ");
-        scanf("%s",obj[i].nm);
+        scanf("%s",&obj[i].nm);
         printf("Data= ");
-        scanf("%d",obj[i].data);
+        scanf("%d",&obj[i].data);
     }
     for(i=0;i<5;i++)
     {
